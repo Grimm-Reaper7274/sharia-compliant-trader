@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+coverage/
+.tmp/
+backend/.tmp/
+backend/data/screening-runs.json
+backend/data/rescreen-jobs.json
+backend/data/issuer-snapshots.json
