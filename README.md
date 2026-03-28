@@ -25,6 +25,7 @@ Phase 1 is now in progress:
 - a live `POST /api/shariah/screen` endpoint
 - persisted screening history with retrieval endpoints
 - due-run rescreen job orchestration with queue and execute APIs
+- a full React + Vite + TypeScript frontend workspace in `frontend/`
 
 ## Commands
 
@@ -32,8 +33,54 @@ From the repository root:
 
 ```bash
 npm run dev:backend
+npm run dev:frontend
+npm run build:frontend
 npm run test:backend
 ```
+
+## Frontend
+
+The frontend lives in `frontend/` and is built with:
+
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+
+It connects to the backend at `http://127.0.0.1:3000` by default.
+
+### Run locally
+
+1. Install dependencies from the repository root:
+
+```bash
+npm install
+```
+
+2. Start the backend on `127.0.0.1:3000`:
+
+```bash
+npm run dev:backend
+```
+
+3. In a second terminal, start the frontend:
+
+```bash
+npm run dev:frontend
+```
+
+4. Open the Vite URL shown in the terminal, typically:
+
+```text
+http://127.0.0.1:5173
+```
+
+### Frontend notes
+
+- The default route `/` opens the landing page.
+- The app shell pages live under `/dashboard`, `/screening`, `/portfolio`, `/purification`, `/watchlist`, and `/settings`.
+- If the backend is unavailable for a supported workflow, the frontend falls back to a typed local mock/data layer so the UI remains navigable.
+- You can override the backend base URL with `VITE_API_BASE_URL` if needed.
 
 The backend exposes:
 

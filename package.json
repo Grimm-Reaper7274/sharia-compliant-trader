@@ -4,12 +4,14 @@
   "version": "0.1.0",
   "description": "Incremental build-out for a Shariah-compliant AI-assisted trading platform.",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
     "start:backend": "npm --workspace backend run start",
-    "test:backend": "npm --workspace backend run test"
+    "test:backend": "npm --workspace backend run test",
+    "build:frontend": "npm --workspace frontend run build"
   }
 }
-

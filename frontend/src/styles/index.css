@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --color-bg: 4 8 18;
+  --color-panel: 10 18 32;
+  --color-panel-alt: 16 28 46;
+  --color-soft: 28 44 70;
+  --color-line: 92 116 156;
+  --color-text: 231 239 252;
+  --color-muted: 144 164 197;
+  --color-brand: 24 190 168;
+  --color-brand-alt: 69 146 255;
+  --color-gold: 219 181 92;
+  --color-success: 74 222 128;
+  --color-warning: 251 191 36;
+  --color-danger: 248 113 113;
+  --color-info: 96 165 250;
+}
+
+:root[data-theme="graphite"] {
+  --color-bg: 10 13 24;
+  --color-panel: 22 24 37;
+  --color-panel-alt: 31 35 52;
+  --color-soft: 45 51 74;
+  --color-line: 112 118 152;
+  --color-text: 239 241 250;
+  --color-muted: 171 176 202;
+  --color-brand: 16 185 129;
+  --color-brand-alt: 59 130 246;
+  --color-gold: 217 173 74;
+  --color-success: 52 211 153;
+  --color-warning: 250 204 21;
+  --color-danger: 251 113 133;
+  --color-info: 125 211 252;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.2), transparent 30%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 26%),
+    linear-gradient(180deg, rgba(6, 10, 20, 1), rgba(4, 8, 18, 1));
+  color: rgb(var(--color-text));
+  font-family: "Segoe UI Variable", Aptos, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: rgba(26, 188, 156, 0.32);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(88, 114, 161, 0.35);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 10, 21, 0.6);
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl backdrop-blur-2xl;
+    border: 1px solid rgba(var(--color-line), 0.2);
+    background:
+      linear-gradient(180deg, rgba(var(--color-panel), 0.85), rgba(var(--color-panel), 0.62)),
+      radial-gradient(circle at top, rgba(var(--color-brand), 0.08), transparent 48%);
+    box-shadow:
+      0 28px 90px rgba(1, 7, 16, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .soft-panel {
+    @apply rounded-[28px];
+    border: 1px solid rgba(var(--color-line), 0.15);
+    background:
+      linear-gradient(180deg, rgba(var(--color-panel-alt), 0.84), rgba(var(--color-panel), 0.7)),
+      radial-gradient(circle at top left, rgba(var(--color-brand-alt), 0.08), transparent 36%);
+    box-shadow:
+      0 24px 80px rgba(2, 8, 18, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .input-shell {
+    @apply h-12 w-full rounded-2xl px-4 text-sm text-app-text outline-none transition focus:shadow-glow;
+    border: 1px solid rgba(var(--color-line), 0.2);
+    background-color: rgba(var(--color-panel), 0.6);
+  }
+
+  .input-shell-sm {
+    @apply h-10 w-full rounded-xl px-3 text-sm text-app-text outline-none transition;
+    border: 1px solid rgba(var(--color-line), 0.2);
+    background-color: rgba(var(--color-panel), 0.6);
+  }
+
+  .section-shell {
+    @apply glass-panel p-6 md:p-7;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-frame {
+    @apply mx-auto w-full max-w-[1600px] px-4 pb-8 pt-5 sm:px-6 xl:px-8;
+  }
+
+  .depth-panel {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .depth-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.02) 28%,
+      transparent 52%
+    );
+    pointer-events: none;
+  }
+
+  .hover-lift {
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px) rotateX(0.8deg);
+    border-color: rgba(var(--color-brand), 0.24);
+    box-shadow:
+      0 26px 80px rgba(2, 8, 18, 0.48),
+      0 0 0 1px rgba(var(--color-brand), 0.08);
+  }
+
+  .chrome-line {
+    position: relative;
+  }
+
+  .chrome-line::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(var(--color-brand), 0.32),
+      rgba(var(--color-brand-alt), 0.12),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
+.input-shell::placeholder,
+.input-shell-sm::placeholder {
+  color: rgba(var(--color-muted), 0.7);
+}
+
+.input-shell:focus,
+.input-shell-sm:focus {
+  border-color: rgba(var(--color-brand), 0.6);
+  background-color: rgba(var(--color-panel-alt), 0.7);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--color-text)),
+      rgb(var(--color-brand)),
+      rgb(var(--color-gold))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.section-shell::after {
+  content: "";
+  position: absolute;
+  inset: auto 18px 18px auto;
+  height: 72px;
+  width: 72px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(var(--color-brand), 0.12), transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(80, 109, 150, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 109, 150, 0.08) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(circle at center, black 34%, transparent 78%);
+  transform: perspective(1200px) rotateX(78deg) translateY(25%);
+  animation: grid-drift 24s linear infinite;
+}
+
+.scene-orb,
+.scene-beam {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(28px);
+}
+
+.scene-orb {
+  animation: orb-float 20s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+.scene-orb-a {
+  top: 6%;
+  left: -6%;
+  height: 280px;
+  width: 280px;
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.3), transparent 72%);
+}
+
+.scene-orb-b {
+  top: 18%;
+  right: -4%;
+  height: 320px;
+  width: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 74%);
+  animation-duration: 26s;
+}
+
+.scene-orb-c {
+  bottom: 8%;
+  left: 24%;
+  height: 240px;
+  width: 240px;
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.16), transparent 72%);
+  animation-duration: 18s;
+}
+
+.scene-beam {
+  height: 420px;
+  width: 420px;
+  background: conic-gradient(
+    from 180deg,
+    rgba(var(--color-brand), 0.14),
+    rgba(var(--color-brand-alt), 0.04),
+    transparent 40%
+  );
+  animation: beam-spin 28s linear infinite;
+}
+
+.scene-beam-a {
+  top: -180px;
+  left: 22%;
+}
+
+.scene-beam-b {
+  bottom: -220px;
+  right: 8%;
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    transform: perspective(1200px) rotateX(78deg) translate3d(0, 25%, 0);
+  }
+  to {
+    transform: perspective(1200px) rotateX(78deg) translate3d(-60px, 25%, 0);
+  }
+}
+
+@keyframes beam-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}

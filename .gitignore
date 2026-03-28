@@ -3,6 +3,7 @@ node_modules/
 .env.local
 coverage/
 .tmp/
+frontend/dist/
 backend/.tmp/
 backend/data/screening-runs.json
 backend/data/rescreen-jobs.json
