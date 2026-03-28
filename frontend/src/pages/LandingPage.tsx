@@ -1,11 +1,8 @@
 import {
   ArrowRight,
   BarChart3,
-  BookmarkCheck,
-  Calculator,
   ChevronRight,
   Landmark,
-  LineChart,
   MoveUpRight,
   ScanSearch,
   ShieldCheck
@@ -35,7 +32,7 @@ const features = [
     body: "Stage self-directed JSE orders with linked cash routes or fully independent execution tickets."
   },
   {
-    icon: <Calculator className="h-5 w-5" />,
+    icon: <BarChart3 className="h-5 w-5" />,
     title: "Purification and watchlists",
     body: "Translate impure income into rand-denominated purification decisions and stay on top of SENS catalysts."
   }
@@ -50,13 +47,33 @@ const steps = [
 
 export function LandingPage() {
   const { data, loading } = useAsyncData(() => loadLandingData(), []);
+  const heroMetrics = [
+    {
+      label: "Activity limit",
+      value: formatPercent(data?.ruleset.prohibitedActivityThreshold ?? 0.05)
+    },
+    {
+      label: "Debt ceiling",
+      value: formatPercent(data?.ruleset.financialRatioThresholds.debtToAssets ?? 0.3333, 0)
+    },
+    {
+      label: "Impure income",
+      value: formatPercent(
+        data?.ruleset.financialRatioThresholds.nonCompliantIncomeToRevenue ?? 0.05
+      )
+    },
+    {
+      label: "Review cadence",
+      value: data?.ruleset.reviewPolicy.cadence ?? "quarterly"
+    }
+  ];
 
   return (
     <div className="relative isolate min-h-screen bg-app-bg text-app-text">
       <AnimatedBackdrop intensity="vivid" />
       <header className="sticky top-0 z-30 border-b border-app-line/10 bg-app-bg/80 backdrop-blur-xl">
-        <div className="page-frame flex items-center justify-between py-4">
-          <div>
+        <div className="page-frame flex items-center justify-between gap-6 py-4">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-app-brand">
               Sharia-Compliant Trader
             </p>
@@ -64,9 +81,23 @@ export function LandingPage() {
               South African halal screening, funding, and execution intelligence.
             </p>
           </div>
+          <nav className="hidden items-center gap-6 lg:flex">
+            <a href="#features" className="text-sm text-app-muted transition hover:text-app-text">
+              Features
+            </a>
+            <a
+              href="#how-it-works"
+              className="text-sm text-app-muted transition hover:text-app-text"
+            >
+              How It Works
+            </a>
+            <a href="#compliance" className="text-sm text-app-muted transition hover:text-app-text">
+              Compliance
+            </a>
+          </nav>
           <div className="flex items-center gap-3">
-            <Link to="/dashboard" className="hidden text-sm text-app-muted hover:text-app-text sm:block">
-              Dashboard
+            <Link to="/dashboard" className="hidden sm:block">
+              <Button variant="ghost">Dashboard</Button>
             </Link>
             <Link to="/screening">
               <Button leadingIcon={<ScanSearch className="h-4 w-4" />}>Start Screening</Button>
@@ -77,20 +108,18 @@ export function LandingPage() {
 
       <main>
         <section className="relative overflow-hidden bg-hero-mesh">
-          <div className="page-frame grid gap-10 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
-            <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-app-brand/20 bg-app-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-app-brand">
+          <div className="page-frame grid gap-12 py-20 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:py-32">
+            <div className="max-w-3xl">
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-app-brand/20 bg-app-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-app-brand">
                 <ShieldCheck className="h-4 w-4" />
                 JSE-first Shariah intelligence
               </div>
-              <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-tight text-balance text-app-text md:text-6xl xl:text-7xl">
-                Build a disciplined South African halal portfolio with a{" "}
-                <span className="text-gradient">3D trading workspace built for the JSE.</span>
+              <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-tight text-balance text-app-text md:text-6xl xl:text-[4.6rem]">
+                Screen JSE stocks for <span className="text-gradient">Shariah compliance.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-app-muted md:text-lg">
-                Sharia-Compliant Trader combines JSE issuer screening, South African bank
-                linking, independent trade staging, and purification analytics in one
-                premium workspace built for deliberate halal investing.
+              <p className="mt-5 max-w-2xl text-base leading-8 text-app-muted md:text-lg">
+                Review business activity, financial ratios, purification exposure, and
+                trade readiness in one South Africa-focused platform.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/screening">
@@ -112,6 +141,11 @@ export function LandingPage() {
                   </Button>
                 </Link>
               </div>
+              <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-app-muted">
+                <span>Evidence-backed</span>
+                <span>JSE-focused</span>
+                <span>ZAR-native</span>
+              </div>
             </div>
 
             <div className="soft-panel depth-panel subtle-grid relative overflow-hidden p-6 md:p-8">
@@ -119,43 +153,52 @@ export function LandingPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs uppercase tracking-[0.18em] text-app-muted">
-                      South African market pulse
+                      Compliance snapshot
                     </p>
                     <p className="mt-2 font-display text-3xl font-semibold text-app-text">
-                      Local, fundable, execution-ready
+                      Clear rules. Defensible decisions.
                     </p>
                   </div>
                   <div className="rounded-3xl border border-app-brand/20 bg-app-brand/12 px-4 py-2 text-app-brand">
-                    {data?.bankLinks.filter((bankLink) => bankLink.status === "connected").length ?? 0}{" "}
-                    linked banks
+                    Ruleset v{data?.ruleset.version ?? "0.3.0"}
                   </div>
                 </div>
+                <p className="mt-4 max-w-md text-sm leading-7 text-app-muted">
+                  The product keeps the screening logic legible, with thresholds, review
+                  cadence, and evidence expectations visible before users act.
+                </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {loading
                     ? Array.from({ length: 4 }).map((_, index) => (
                         <Skeleton key={index} className="h-28 rounded-3xl" />
                       ))
-                    : (data?.macroIndicators ?? []).map((metric) => (
+                    : heroMetrics.map((metric) => (
                         <div
-                          key={metric.id}
+                          key={metric.label}
                           className="rounded-3xl border border-app-line/15 bg-app-panel-alt/45 p-5"
                         >
                           <p className="text-sm text-app-muted">{metric.label}</p>
                           <p className="mt-3 font-display text-2xl font-semibold text-app-text">
                             {metric.value}
                           </p>
-                          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-app-muted">
-                            {metric.source}
-                          </p>
                         </div>
                       ))}
+                </div>
+                <div className="mt-6 rounded-3xl border border-app-line/15 bg-app-panel-alt/35 px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-app-brand">
+                    Evidence requirement
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-app-muted">
+                    Every screen expects coverage for both business activity and financials
+                    before a result should be treated as trusted.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="page-frame py-8">
+        <section id="features" className="page-frame py-8">
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {features.map((feature) => (
               <div key={feature.title} className="soft-panel p-6 transition hover:-translate-y-1">
@@ -197,7 +240,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="page-frame py-10">
+        <section id="compliance" className="page-frame py-10">
           <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
             <div className="section-shell">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-app-brand">
